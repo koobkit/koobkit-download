@@ -1,0 +1,24 @@
+/* Gerony design tokens: black, white + #2391FF (blue) #E00000 (red) #005A9C (navy) #542177 (purple) */
+:root {
+  --blue: #2391FF;
+  --red: #E00000;
+  --navy: #005A9C;
+  --purple: #542177;
+  --white: #FFFFFF;
+  --black: #000000;
+
+  --ink: #0B0B14;        /* text on light */
+  --muted: #565B6E;      /* secondary text on light (7:1 on white) */
+  --line: #E3E0EC;
+  --soft: #F6F4FA;
+  --soft-2: #ECE8F5;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #B9BDD0;
+
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px rgba(84, 33, 119, .14);
+  --header-h: 62px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --maxw: 1120px;
+}
