@@ -1,23 +1,27 @@
-/* Gerony design tokens: black, white + #2391FF (blue) #E00000 (red) #005A9C (navy) #542177 (purple) */
+/* Gerony design tokens (from the app icon): deep teal, orange, brown, gold + white */
 :root {
-  --blue: #2391FF;
-  --red: #E00000;
-  --navy: #005A9C;
-  --purple: #542177;
+  --accent: #F05D30;        /* orange: main accent */
+  --accent-strong: #D6451A; /* orange for buttons with white text (contrast >= 4.5:1) */
+  --accent-dark: #B23712;
+  --coral: #E65747;
+  --teal: #0B4A63;
+  --teal-dark: #1A4C59;
+  --brown: #7A4A33;
+  --gold: #FDB638;
   --white: #FFFFFF;
-  --black: #000000;
+  --black: #03141B;         /* very dark teal, used where the old site used black */
 
-  --ink: #0B0B14;        /* text on light */
-  --muted: #565B6E;      /* secondary text on light (7:1 on white) */
-  --line: #E3E0EC;
-  --soft: #F6F4FA;
-  --soft-2: #ECE8F5;
+  --ink: #0B1A20;        /* text on light */
+  --muted: #4B5F68;      /* secondary text on light */
+  --line: #D9E4E8;
+  --soft: #F2F7F8;
+  --soft-2: #E1ECF0;
   --on-dark: #FFFFFF;
-  --on-dark-muted: #B9BDD0;
+  --on-dark-muted: #B6C7CE;
 
   --radius: 16px;
   --radius-lg: 24px;
-  --shadow: 0 10px 30px rgba(84, 33, 119, .14);
+  --shadow: 0 10px 30px rgba(11, 74, 99, .14);
   --header-h: 62px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --maxw: 1120px;

@@ -35,9 +35,9 @@ function hero() {
       ),
       h("div", { class: "hero-art", "aria-hidden": "true" },
         h("div", { class: "art-bg" }, h("i"), h("i"), h("i")),
-        h("img", { class: "app-tile", src: "assets/icon.svg", alt: "", width: 112, height: 112 }),
+        h("img", { class: "app-tile", src: "assets/icon-192.png", alt: "", width: 112, height: 112 }),
         h("div", { class: "phone" },
-          h("img", { src: "assets/logo.svg", alt: "" }),
+          h("img", { src: "assets/logo.png", alt: "" }),
           h("b", null, "Gerony"),
           h("span", null, t("hero.badge"))
         )

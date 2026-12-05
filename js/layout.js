@@ -34,7 +34,7 @@ export function renderHeader(root, activePath) {
 
   root.replaceChildren(
     h("div", { class: "container bar" },
-      h("a", { class: "brand", href: "#/", "aria-label": "Gerony" }, h("img", { src: "assets/logo.svg", alt: "", width: 38, height: 38 }), "Gerony"),
+      h("a", { class: "brand", href: "#/", "aria-label": "Gerony" }, h("img", { src: "assets/logo.png", alt: "", width: 38, height: 38 }), "Gerony"),
       nav,
       h("div", { class: "actions" }, dl, langBtn, burger)
     ),
@@ -51,7 +51,7 @@ export function renderFooter(root) {
   root.replaceChildren(
     h("div", { class: "container" },
       h("div", { class: "foot" },
-        h("a", { class: "brand", href: "#/" }, h("img", { src: "assets/logo.svg", alt: "", width: 38, height: 38 }), "Gerony"),
+        h("a", { class: "brand", href: "#/" }, h("img", { src: "assets/logo.png", alt: "", width: 38, height: 38 }), "Gerony"),
         h("nav", { class: "foot-links", "aria-label": "Footer" },
           NAV.map((item) => h("a", { href: "#" + item.path }, t(item.key)))
         ),

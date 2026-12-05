@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 TOKEN_FILE="$HOME/.gerony_gh_token"
 [ -f "$TOKEN_FILE" ] || { echo "ERROR: token file $TOKEN_FILE not found" >&2; exit 1; }
-rm -f assets/icon.png assets/icon-384.png   # old trophy-icon files, no longer used
+rm -f assets/icon.png assets/icon-384.png assets/logo.svg assets/icon.svg   # old icon files, no longer used
 git add -A
 if git diff --cached --quiet; then
   echo "Nothing new to publish"
