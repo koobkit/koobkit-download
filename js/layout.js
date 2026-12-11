@@ -25,7 +25,7 @@ export function renderHeader(root, activePath) {
   const langBtn = h("button", { class: "icon-btn", id: "langBtn", type: "button", "aria-label": t("lang.switch"), onclick: () => setLang(getLang() === "so" ? "en" : "so") }, t("lang.other"));
   const dl = h("a", { class: "btn btn-green btn-sm", href: "#/download" }, icon("download"), t("nav.download"));
   root.replaceChildren(h("div", { class: "container bar" },
-    h("a", { class: "brand", href: "#/", "aria-label": "Gerony" }, h("img", { src: "assets/gerony-emblem.svg", alt: "", width: 42, height: 42 }), "Gerony"),
+    h("a", { class: "brand", href: "#/", "aria-label": "Koobkit" }, h("img", { src: "assets/gerony-emblem.svg", alt: "", width: 42, height: 42 }), "Koobkit"),
     nav, h("div", { class: "actions" }, dl, langBtn, burger)
   ));
 }
@@ -37,7 +37,7 @@ export function renderFooter(root) {
   ];
   root.replaceChildren(h("div", { class: "container" },
     h("div", { class: "foot" },
-      h("a", { class: "brand", href: "#/" }, h("img", { src: "assets/gerony-emblem.svg", alt: "", width: 42, height: 42 }), "Gerony"),
+      h("a", { class: "brand", href: "#/" }, h("img", { src: "assets/gerony-emblem.svg", alt: "", width: 42, height: 42 }), "Koobkit"),
       h("nav", { class: "foot-links", "aria-label": "Footer" }, NAV.map(item => h("a", { href: "#" + item.path }, t(item.key)))),
       h("div", { class: "foot-social" }, social.map(s => h("a", { href: s.href, "aria-label": s.label, rel: "noopener" }, icon(s.ic))))
     ), h("p", { class: "copy" }, t("footer.copy"))
