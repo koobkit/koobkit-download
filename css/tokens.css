@@ -26,3 +26,14 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --maxw: 1120px;
 }
+
+/* New green Gerony identity */
+:root{--accent:#ff7a16;--accent-strong:#078b2d;--accent-dark:#056b24;--teal:#087a2b;--teal-dark:#07551f;--brown:#f58220;--gold:#f7c83c;--black:#006b20;--ink:#073d1b;--muted:#315b3d;--line:#ccebd3;--soft:#f3fff5;--soft-2:#d8f8df;--shadow:0 10px 30px rgba(0,110,35,.12)}
+.site-header{background:linear-gradient(115deg,#009b29,#00651c);border-bottom:1px solid rgba(255,255,255,.22)}
+.gradline{height:4px;background:linear-gradient(90deg,#08d844,#fff 52%,#ff7a16)}
+.brand img{width:48px;height:48px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.btn-green{background:linear-gradient(100deg,#0bc83d,#00751f);color:#fff;box-shadow:0 8px 20px rgba(0,130,35,.25)}.btn-green:hover{background:#006b20}
+.btn-outline-green{background:#fff;color:#075b22;border:2px solid #079b36}.btn-outline-green:hover{background:#e9ffed}
+.btn-purple,.btn-red{background:linear-gradient(100deg,#0bc83d,#00751f);color:#fff}.btn-ghost{border-color:#079b36;color:#075b22}.btn-ghost:hover{background:#078b2d;color:#fff}
+.nav a[aria-current=page]{background:#0aa936}.icon-btn{border-color:rgba(255,255,255,.42)}
+.site-footer{background:#005d1b}.foot-social a:nth-child(1),.foot-social a:nth-child(2),.foot-social a:nth-child(3){background:#078b2d}
