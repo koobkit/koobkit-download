@@ -25,7 +25,7 @@ function draw(keepPosition) {
   renderHeader(headerEl, currentPath);
   renderFooter(footerEl);
   document.documentElement.lang = getLang();
-  document.title = page.titleKey ? t(page.titleKey) + " \u00B7 Gerony" : "Gerony \u00B7 " + t("hero.badge");
+  document.title = page.titleKey ? t(page.titleKey) + " \u00B7 Koobkit" : "Koobkit \u00B7 " + t("hero.badge");
 
   if (!keepPosition) {
     window.scrollTo(0, 0);
