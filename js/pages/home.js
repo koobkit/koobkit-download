@@ -14,8 +14,8 @@ function hero() {
         h("span", { class: "badge" }, t("hero.badge")),
         h("p", { class: "welcome" }, t("hero.welcome")),
         h("h1", { class: "wordmark" },
-          h("span", { class: "sr-only" }, "Gerony"),
-          h("span", { "aria-hidden": "true" }, h("span", { class: "g" }, "G"), h("span", { class: "e" }, "e"), h("span", { class: "r" }, "ro"), h("span", { class: "n" }, "ny"))
+          h("span", { class: "sr-only" }, "Koobkit"),
+          h("span", { "aria-hidden": "true" }, "Koobkit")
         ),
         h("p", { class: "tagline" }, t("hero.tagline1"), h("i", null, " • "), t("hero.tagline2"), h("i", null, " • "), t("hero.tagline3")),
         h("p", { class: "lead" }, t("hero.lead")),
@@ -30,7 +30,7 @@ function hero() {
 }
 function tournamentBanner() {
   return h("section", { class: "tournament-banner container" },
-    h("img", { src: "assets/games-tournament.svg", alt: "Gerony Games Tournament: eFootball, FC Mobile, PUBG Mobile, Free Fire iyo Sports", loading: "lazy" })
+    h("img", { src: "assets/games-tournament.svg", alt: "Koobkit Games Tournament: eFootball, FC Mobile, PUBG Mobile, Free Fire iyo Sports", loading: "lazy" })
   );
 }
 function aboutStrip() {
