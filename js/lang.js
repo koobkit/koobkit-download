@@ -1,7 +1,7 @@
 // All visible text, Somali (default) and English. Page code never hard-codes text.
 export const DICT = {
   so: {
-    "site.name": "Gerony",
+    "site.name": "Koobkit",
     "nav.home": "Bogga", "nav.about": "Ku saabsan", "nav.contact": "Xiriir", "nav.download": "Soo deji",
     "nav.menu": "Menu", "nav.close": "Xir menu-ga", "nav.main": "Menu-ga weyn", "nav.skip": "U gudub qoraalka",
     "lang.switch": "Beddel luqadda", "lang.other": "EN",
@@ -10,11 +10,11 @@ export const DICT = {
 
     "hero.badge": "Tartamo • Live • Chat", "hero.welcome": "Ku soo dhawow",
     "hero.tagline1": "Ciyaaraha", "hero.tagline2": "Bulshada", "hero.tagline3": "Hal-abuurka",
-    "hero.lead": "Gerony waa app casri ah oo loogu talagalay ciyaartoyda iyo jecelka ciyaaraha: tartamo, ciyaaro Live ah, chat, status iyo wicitaan, hal meel.",
+    "hero.lead": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda iyo jecelka ciyaaraha: tartamo, ciyaaro Live ah, chat, status iyo wicitaan, hal meel.",
     "meta.version": "Version {v}", "meta.android": "Android 8.0+",
 
-    "about.pill": "Ku saabsan Gerony", "about.h2a": "Maxay tahay ", "about.h2b": "Gerony", "about.h2c": "?",
-    "about.p": "Gerony waa app casri ah oo loogu talagalay ciyaartoyda, jecelka ciyaaraha iyo bulshada. Waxay kuu keentaa tartamo (tournaments), natiijooyin, Live Sports, iyo in aad la xiriirto saaxiibadaada.",
+    "about.pill": "Ku saabsan Koobkit", "about.h2a": "Maxay tahay ", "about.h2b": "Koobkit", "about.h2c": "?",
+    "about.p": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda, jecelka ciyaaraha iyo bulshada. Waxay kuu keentaa tartamo (tournaments), natiijooyin, Live Sports, iyo in aad la xiriirto saaxiibadaada.",
     "feat.t1": "Tartamo", "feat.d1": "eFootball, FC Mobile, PUBG, Free Fire iyo Sports.",
     "feat.t2": "Live", "feat.d2": "Shaashad iyo kaamarad, natiijo iyo goal Live ah.",
     "feat.t3": "Chat & Status", "feat.d3": "Chat gaar ah, kooxo, status 24 saac iyo wicitaan.",
@@ -33,9 +33,9 @@ export const DICT = {
     "how.t3": "Ciyaar", "how.d3": "Raac jadwalka iyo ciyaaraha aad leedahay.",
     "how.t4": "Daawo natiijada", "how.d4": "Raac natiijooyinka iyo ciyaaraha Live.",
 
-    "cta.title": "Hel Gerony maanta!", "cta.sub": "Soo deji APK-ga rasmiga ah ee Android.", "cta.qr": "Scan garee",
+    "cta.title": "Hel Koobkit maanta!", "cta.sub": "Soo deji APK-ga rasmiga ah ee Android.", "cta.qr": "Scan garee",
 
-    "dl.title": "Soo deji Gerony (Android)",
+    "dl.title": "Soo deji Koobkit (Android)",
     "dl.sub": "APK rasmi ah. Marka version cusub la daabaco, bogga wuu is-cusboonaysiiyaa.",
     "dl.version": "Version", "dl.size": "Cabbir", "dl.updated": "La cusboonaysiiyay", "dl.android": "Android", "dl.sha": "SHA-256",
     "dl.loading": "Waa la soo qaadayaa...",
@@ -46,10 +46,10 @@ export const DICT = {
     "dl.s3": "Haddii Android ku weydiiyo, ogolow **Install unknown apps** browser-ka ama File Manager-ka, kadibna dib ugu noqo.",
     "dl.s4": "Taabo **Install**, kadibna **Open**.",
     "dl.play": "Haddii Google Play Protect uu digo, taabo **More details** kadibna **Install anyway**. App-ku kuma jiro Play Store, sidaa darteed digniintaas waa caadi.",
-    "dl.update": "Haddii aad hore u haysatay Gerony, ku dul rakib si xogtaadu u hartay.",
-    "dl.notes": "Waxa cusub", "dl.shareText": "Soo deji Gerony (Android)",
+    "dl.update": "Haddii aad hore u haysatay Koobkit, ku dul rakib si xogtaadu u hartay.",
+    "dl.notes": "Waxa cusub", "dl.shareText": "Soo deji Koobkit (Android)",
 
-    "about.page.title": "Ku saabsan Gerony",
+    "about.page.title": "Ku saabsan Koobkit",
     "about.page.sub": "Ciyaaraha, Bulshada & Hal-abuurka.",
     "about.page.featTitle": "Maxaa ku jira",
     "about.f1": "Tartamo iyo Bracket", "about.f2": "Live: shaashad iyo kaamarad", "about.f3": "Natiijo otomaatik ah iyo forfeit",
@@ -61,10 +61,10 @@ export const DICT = {
     "contact.whatsapp": "WhatsApp", "contact.call": "Wac", "contact.email": "Email",
 
     "nf.title": "Bogga lama helin", "nf.text": "Bogga aad raadinayso ma jiro ama waa la guuray.",
-    "footer.copy": "© 2026 Gerony · SomNova Developer Team"
+    "footer.copy": "© 2026 Koobkit · SomNova Developer Team"
   },
   en: {
-    "site.name": "Gerony",
+    "site.name": "Koobkit",
     "nav.home": "Home", "nav.about": "About", "nav.contact": "Contact", "nav.download": "Download",
     "nav.menu": "Menu", "nav.close": "Close menu", "nav.main": "Main menu", "nav.skip": "Skip to content",
     "lang.switch": "Change language", "lang.other": "SO",
@@ -73,11 +73,11 @@ export const DICT = {
 
     "hero.badge": "Tournaments • Live • Chat", "hero.welcome": "Welcome to",
     "hero.tagline1": "Games", "hero.tagline2": "Community", "hero.tagline3": "Creativity",
-    "hero.lead": "Gerony is a modern app for players and game fans: tournaments, live matches, chat, status and calls in one place.",
+    "hero.lead": "Koobkit is a modern app for players and game fans: tournaments, live matches, chat, status and calls in one place.",
     "meta.version": "Version {v}", "meta.android": "Android 8.0+",
 
-    "about.pill": "About Gerony", "about.h2a": "What is ", "about.h2b": "Gerony", "about.h2c": "?",
-    "about.p": "Gerony is a modern app made for players, game fans and the community. It brings you tournaments, results, Live Sports, and a way to stay in touch with your friends.",
+    "about.pill": "About Koobkit", "about.h2a": "What is ", "about.h2b": "Koobkit", "about.h2c": "?",
+    "about.p": "Koobkit is a modern app made for players, game fans and the community. It brings you tournaments, results, Live Sports, and a way to stay in touch with your friends.",
     "feat.t1": "Tournaments", "feat.d1": "eFootball, FC Mobile, PUBG, Free Fire and Sports.",
     "feat.t2": "Live", "feat.d2": "Screen and camera, live scores and goals.",
     "feat.t3": "Chat & Status", "feat.d3": "Private chat, groups, 24-hour status and calls.",
@@ -96,9 +96,9 @@ export const DICT = {
     "how.t3": "Play", "how.d3": "Follow the schedule and your matches.",
     "how.t4": "Follow results", "how.d4": "Follow results and Live matches.",
 
-    "cta.title": "Get Gerony today!", "cta.sub": "Download the official Android APK.", "cta.qr": "Scan me",
+    "cta.title": "Get Koobkit today!", "cta.sub": "Download the official Android APK.", "cta.qr": "Scan me",
 
-    "dl.title": "Download Gerony (Android)",
+    "dl.title": "Download Koobkit (Android)",
     "dl.sub": "Official APK. This page updates itself when a new version is published.",
     "dl.version": "Version", "dl.size": "Size", "dl.updated": "Updated", "dl.android": "Android", "dl.sha": "SHA-256",
     "dl.loading": "Loading...",
@@ -109,10 +109,10 @@ export const DICT = {
     "dl.s3": "If Android asks, allow **Install unknown apps** for your browser or File Manager, then go back.",
     "dl.s4": "Tap **Install**, then **Open**.",
     "dl.play": "If Google Play Protect warns you, tap **More details** then **Install anyway**. The app is not on the Play Store, so this warning is normal.",
-    "dl.update": "If you already have Gerony, install over it and your data stays.",
-    "dl.notes": "What's new", "dl.shareText": "Download Gerony (Android)",
+    "dl.update": "If you already have Koobkit, install over it and your data stays.",
+    "dl.notes": "What's new", "dl.shareText": "Download Koobkit (Android)",
 
-    "about.page.title": "About Gerony",
+    "about.page.title": "About Koobkit",
     "about.page.sub": "Games, Community & Creativity.",
     "about.page.featTitle": "What is inside",
     "about.f1": "Tournaments & Brackets", "about.f2": "Live: screen & camera", "about.f3": "Automatic results and forfeit",
@@ -124,6 +124,6 @@ export const DICT = {
     "contact.whatsapp": "WhatsApp", "contact.call": "Call", "contact.email": "Email",
 
     "nf.title": "Page not found", "nf.text": "The page you are looking for does not exist or has moved.",
-    "footer.copy": "© 2026 Gerony · SomNova Developer Team"
+    "footer.copy": "© 2026 Koobkit · SomNova Developer Team"
   }
 };
