@@ -11,7 +11,7 @@ export const DICT = {
     "hero.badge": "Tartamo • Live • Chat", "hero.welcome": "Ku soo dhawow",
     "hero.tagline1": "Ciyaaraha", "hero.tagline2": "Bulshada", "hero.tagline3": "Hal-abuurka",
     "hero.lead": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda iyo jecelka ciyaaraha: tartamo, ciyaaro Live ah, chat, status iyo wicitaan, hal meel.",
-    "meta.version": "Version {v}", "meta.android": "Android 8.0+",
+    "meta.version": "Version {v}", "meta.android": "Android 8.0+", "downloads.label": "Downloads", "downloads.label": "Downloads",
 
     "about.pill": "Ku saabsan Koobkit", "about.h2a": "Maxay tahay ", "about.h2b": "Koobkit", "about.h2c": "?",
     "about.p": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda, jecelka ciyaaraha iyo bulshada. Waxay kuu keentaa tartamo (tournaments), natiijooyin, Live Sports, iyo in aad la xiriirto saaxiibadaada.",
