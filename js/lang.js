@@ -11,7 +11,7 @@ export const DICT = {
     "hero.badge": "Tartamo • Live • Chat", "hero.welcome": "Ku soo dhawow",
     "hero.tagline1": "Ciyaaraha", "hero.tagline2": "Bulshada", "hero.tagline3": "Hal-abuurka",
     "hero.lead": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda iyo jecelka ciyaaraha: tartamo, ciyaaro Live ah, chat, status iyo wicitaan, hal meel.",
-    "meta.version": "Version {v}", "meta.android": "Android 8.0+", "downloads.label": "Downloads", "downloads.label": "Downloads",
+    "meta.version": "Version {v}", "meta.android": "Android 8.0+", "downloads.label": "Downloads",
 
     "about.pill": "Ku saabsan Koobkit", "about.h2a": "Maxay tahay ", "about.h2b": "Koobkit", "about.h2c": "?",
     "about.p": "Koobkit waa app casri ah oo loogu talagalay ciyaartoyda, jecelka ciyaaraha iyo bulshada. Waxay kuu keentaa tartamo (tournaments), natiijooyin, Live Sports, iyo in aad la xiriirto saaxiibadaada.",
@@ -74,7 +74,7 @@ export const DICT = {
     "hero.badge": "Tournaments • Live • Chat", "hero.welcome": "Welcome to",
     "hero.tagline1": "Games", "hero.tagline2": "Community", "hero.tagline3": "Creativity",
     "hero.lead": "Koobkit is a modern app for players and game fans: tournaments, live matches, chat, status and calls in one place.",
-    "meta.version": "Version {v}", "meta.android": "Android 8.0+",
+    "meta.version": "Version {v}", "meta.android": "Android 8.0+", "downloads.label": "Downloads",
 
     "about.pill": "About Koobkit", "about.h2a": "What is ", "about.h2b": "Koobkit", "about.h2c": "?",
     "about.p": "Koobkit is a modern app made for players, game fans and the community. It brings you tournaments, results, Live Sports, and a way to stay in touch with your friends.",
