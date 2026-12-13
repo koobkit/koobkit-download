@@ -1,18 +1,18 @@
-// Newest APK release of geronies/gerony-download (the same place publish.sh uploads to).
-export const REPO = "geronies/gerony-download";
-export const APK_URL = `https://github.com/${REPO}/releases/latest/download/gerony.apk`;
+// Newest APK release of koobkit/koobkit-download.
+export const REPO = "koobkit/koobkit-download";
+export const APK_URL = `https://github.com/${REPO}/releases/latest/download/koobkit.apk`;
 const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-const KEY = "gerony_release_v1";
+const KEY = "koobkit_release_v1";
 const TTL_MS = 10 * 60 * 1000;
 let inflight = null;
 let failedAt = 0;
 
 export function parseRelease(rel) {
   if (!rel || !rel.tag_name) return null;
-  const apk = (rel.assets || []).find((a) => a.name === "gerony.apk");
+  const apk = (rel.assets || []).find((a) => a.name === "koobkit.apk");
   const body = String(rel.body || "");
-  const sha = (body.match(/SHA-256:\s*([0-9a-f]{64})/i) || [])[1] || null;
-  const notes = body.split("\n").filter((l) => !/^\s*SHA-256/i.test(l)).join("\n").trim();
+  const sha = (body.match(/SHA-256:\\s*([0-9a-f]{64})/i) || [])[1] || null;
+  const notes = body.split("\n").filter((l) => !/^\\s*SHA-256/i.test(l)).join("\n").trim();
   return {
     version: String(rel.tag_name).replace(/^v/, ""),
     sizeMB: apk ? Math.round(apk.size / 1048576) : null,
