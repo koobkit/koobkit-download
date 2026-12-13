@@ -1,6 +1,6 @@
 // Newest APK release of koobkit/koobkit-download.
 export const REPO = "koobkit/koobkit-download";
-export const APK_URL = `https://github.com/${REPO}/releases/latest/download/koobkit.apk`;
+export const APK_URL = "https://github.com/koobkit/koobkit-download/releases/download/v1.0.3/koobkit.apk";
 const API = `https://api.github.com/repos/${REPO}/releases/latest`;
 const KEY = "koobkit_release_v1";
 const TTL_MS = 10 * 60 * 1000;
