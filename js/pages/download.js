@@ -36,7 +36,7 @@ export default {
     });
 
     const share = h("button", { class: "btn btn-ghost btn-block", type: "button", onclick: async () => {
-      const data = { title: "Gerony", text: t("dl.shareText"), url: location.origin + location.pathname };
+      const data = { title: "Koobkit", text: t("dl.shareText"), url: location.origin + location.pathname };
       if (navigator.share) { try { await navigator.share(data); } catch (e) { /* cancelled */ } }
       else toast((await copyText(data.url)) ? t("btn.copied") : "!");
     } }, icon("share"), t("btn.share"));
