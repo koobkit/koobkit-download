@@ -1,12 +1,20 @@
 import { h, icon } from "../ui.js";
 import { t } from "../i18n.js";
-import { getRelease } from "../release.js";
+import { getRelease, getDownloadCount } from "../release.js";
 
 function hero() {
   const meta = h("p", { class: "hero-meta" }, "\u00A0");
+  const downloads = h("div", { class: "download-count", role: "status" },
+    h("span", { class: "download-count-icon" }, icon("download")),
+    h("span", null, t("downloads.label")),
+    h("strong", null, "…")
+  );
   getRelease().then((rel) => {
     const parts = rel ? [t("meta.version", { v: rel.version }), rel.sizeMB ? rel.sizeMB + " MB" : null, t("meta.android")] : [t("meta.android")];
-    meta.textContent = parts.filter(Boolean).join("  \u2022  ");
+    meta.textContent = parts.filter(Boolean).join("  •  ");
+  });
+  getDownloadCount().then((count) => {
+    downloads.querySelector("strong").textContent = count === null ? "—" : count.toLocaleString();
   });
   return h("section", { class: "hero" },
     h("div", { class: "container hero-grid" },
@@ -15,65 +23,23 @@ function hero() {
         h("p", { class: "welcome" }, t("hero.welcome")),
         h("h1", { class: "wordmark" },
           h("span", { class: "sr-only" }, "Koobkit"),
-          h("span", { "aria-hidden": "true" }, "Koobkit")
+          h("span", { "aria-hidden": "true" }, h("span", { class: "wordmark-green" }, "K"), h("span", { class: "wordmark-orange" }, "o"), h("span", { class: "wordmark-green" }, "obkit"))
         ),
         h("p", { class: "tagline" }, t("hero.tagline1"), h("i", null, " • "), t("hero.tagline2"), h("i", null, " • "), t("hero.tagline3")),
         h("p", { class: "lead" }, t("hero.lead")),
         h("div", { class: "cta-row" },
-          h("a", { class: "btn btn-green", href: "#/download" }, icon("download"), t("btn.downloadApk")),
+          h("a", { class: "btn btn-green", href: "https://github.com/koobkit/koobkit-download/releases/latest/download/koobkit.apk", rel: "noopener" }, icon("download"), t("btn.downloadApk")),
           h("a", { class: "btn btn-outline-green", href: "#/about" }, t("btn.learnMore"))
         ),
-        meta
+        meta,
+        downloads
       )
     )
   );
 }
 function tournamentBanner() {
   return h("section", { class: "tournament-banner container" },
-    h("img", { src: "assets/games-tournament.svg", alt: "Koobkit Games Tournament: eFootball, FC Mobile, PUBG Mobile, Free Fire iyo Sports", loading: "lazy" })
+    h("img", { src: "assets/games-tournament.svg", alt: "Koobkit Games Tournament: eFootball, FC Mobile, PUBG Mobile, Free Fire iyo Sports", loading: "eager" })
   );
 }
-function aboutStrip() {
-  return h("section", { class: "about-strip" },
-    h("div", { class: "container" },
-      h("div", { class: "about-card" },
-        h("div", null,
-          h("span", { class: "pill-title" }, t("about.pill")),
-          h("h2", null, t("about.h2a"), h("em", null, t("about.h2b")), t("about.h2c")),
-          h("p", { class: "muted" }, t("about.p")),
-          h("p", { style: "margin-top:14px" }, h("a", { class: "btn btn-green btn-sm", href: "#/about" }, t("btn.learnMore")))
-        ),
-        h("div", { class: "feat-grid" },
-          [{ic:"trophy",t:"feat.t1",d:"feat.d1"},{ic:"live",t:"feat.t2",d:"feat.d2"},{ic:"chat",t:"feat.t3",d:"feat.d3"},{ic:"shield",t:"feat.t4",d:"feat.d4"}].map(f =>
-            h("div", { class: "feat" }, h("div", { class: "dot" }, icon(f.ic)), h("h3", null, t(f.t)), h("p", null, t(f.d)))
-          )
-        )
-      )
-    )
-  );
-}
-function games() {
-  return h("section", { class: "section" }, h("div", { class: "container" },
-    h("h2", { class: "section-title" }, t("games.title")),
-    h("ul", { class: "games" }, ["efootball","fcmobile","pubg","freefire","sport"].map(g =>
-      h("li", { class: "game" }, h("b", null, t("games." + g)), h("span", null, t("games." + g + ".d")))
-    ))
-  ));
-}
-function how() {
-  return h("section", { class: "section", style: "padding-top:0" }, h("div", { class: "container" },
-    h("h2", { class: "section-title" }, t("how.title")),
-    h("ol", { class: "how" }, [1,2,3,4].map(n => h("li", { class: "step" },
-      h("span", { class: "num", "aria-hidden": "true" }, n),
-      h("div", null, h("h3", null, t("how.t" + n)), h("p", null, t("how.d" + n)))
-    )))
-  ));
-}
-function ctaBand() {
-  return h("section", { class: "cta-band" }, h("div", { class: "container cta-inner" },
-    h("div", null, h("h2", null, t("cta.title")), h("p", null, t("cta.sub"))),
-    h("a", { class: "btn btn-green", href: "#/download" }, icon("download"), t("btn.downloadApk")),
-    h("div", { class: "cta-qr" }, h("img", { src: "assets/qr.png", alt: "QR", width: 112, height: 112 }), t("cta.qr"))
-  ));
-}
-export default { titleKey: null, render() { return h("div", null, hero(), tournamentBanner(), aboutStrip(), games(), how(), ctaBand()); } };
+export default { titleKey: null, render() { return h("div", { class: "landing-page" }, hero(), tournamentBanner()); } };
