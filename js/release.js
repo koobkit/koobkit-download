@@ -54,3 +54,30 @@ export function formatDate(iso, lang) {
     return new Date(iso).toLocaleDateString(lang === "so" ? "en-GB" : undefined, { day: "numeric", month: "short", year: "numeric" });
   } catch (e) { return "-"; }
 }
+
+
+// Sum GitHub's real APK asset download counters across published releases.
+let downloadCountCache = null;
+let downloadCountAt = 0;
+let downloadCountRequest = null;
+export function getDownloadCount() {
+  if (downloadCountCache !== null && Date.now() - downloadCountAt < 60 * 1000) {
+    return Promise.resolve(downloadCountCache);
+  }
+  if (!downloadCountRequest) {
+    downloadCountRequest = fetch("https://api.github.com/repos/koobkit/koobkit-download/releases?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" }
+    }).then((r) => {
+      if (!r.ok) throw new Error("GitHub API " + r.status);
+      return r.json();
+    }).then((releases) => {
+      const total = releases.reduce((sum, release) => sum + (release.assets || [])
+        .filter((asset) => asset.name === "koobkit.apk")
+        .reduce((n, asset) => n + (Number(asset.download_count) || 0), 0), 0);
+      downloadCountCache = total;
+      downloadCountAt = Date.now();
+      return total;
+    }).catch(() => null).finally(() => { downloadCountRequest = null; });
+  }
+  return downloadCountRequest;
+}
