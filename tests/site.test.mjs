@@ -32,7 +32,7 @@ test("parseRelease: version, size, sha and notes", () => {
   const sha = "b".repeat(64);
   const r = parseRelease({
     tag_name: "v0.47.0", published_at: "2026-11-10T04:00:00Z",
-    assets: [{ name: "other.txt", size: 1 }, { name: "gerony.apk", size: 44244158 }],
+    assets: [{ name: "other.txt", size: 1 }, { name: "koobkit.apk", size: 44244158 }],
     body: `SHA-256: ${sha}\nStatus S2: who saw it.`
   });
   assert.equal(r.version, "0.47.0");
@@ -42,8 +42,8 @@ test("parseRelease: version, size, sha and notes", () => {
   assert.equal(parseRelease(null), null);
   assert.equal(parseRelease({}), null);
   const noApk = parseRelease({ tag_name: "1.0", assets: [], body: "" });
-  assert.equal(noApk.sizeMB, null);
-  assert.equal(noApk.sha, null);
+  assert.equal(noApk, null);
+  assert.equal(parseRelease({ tag_name: "v1.0", assets: [{ name: "other.apk", size: 10 }], body: "" }), null);
 });
 
 test("i18n: Somali default, English switch, fallback and variables", () => {
