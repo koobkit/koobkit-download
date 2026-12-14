@@ -1,8 +1,7 @@
 import { h, icon } from "../ui.js";
 import { t } from "../i18n.js";
-import { getRelease, getDownloadCount } from "../release.js";
+import { getRelease, getDownloadCount, APK_URL } from "../release.js";
 
-const APK_URL = "https://github.com/koobkit/koobkit-download/releases/download/v1.0.3/koobkit.apk";
 
 function hero() {
   const meta = h("p", { class: "hero-meta" }, "\u00A0");
@@ -11,7 +10,9 @@ function hero() {
     h("span", null, t("downloads.label")),
     h("strong", null, "…")
   );
+  const downloadButton = h("a", { class: "btn btn-green", href: "#/download" }, icon("download"), t("btn.downloadApk"));
   getRelease().then((rel) => {
+    if (rel) downloadButton.href = APK_URL;
     const parts = rel ? [t("meta.version", { v: rel.version }), rel.sizeMB ? rel.sizeMB + " MB" : null, t("meta.android")] : [t("meta.android")];
     meta.textContent = parts.filter(Boolean).join("  •  ");
   });
@@ -30,7 +31,7 @@ function hero() {
         h("p", { class: "tagline" }, t("hero.tagline1"), h("i", null, " • "), t("hero.tagline2"), h("i", null, " • "), t("hero.tagline3")),
         h("p", { class: "lead" }, t("hero.lead")),
         h("div", { class: "cta-row" },
-          h("a", { class: "btn btn-green", href: APK_URL }, icon("download"), t("btn.downloadApk")),
+          downloadButton,
           h("a", { class: "btn btn-outline-green", href: "#/about" }, t("btn.learnMore"))
         ),
         meta,
