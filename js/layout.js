@@ -1,6 +1,6 @@
 import { h, icon } from "./ui.js";
 import { t, getLang, setLang } from "./i18n.js";
-const APK_URL = "https://github.com/koobkit/koobkit-download/releases/download/v1.0.3/koobkit.apk";
+import { getRelease, APK_URL } from "./release.js";
 const NAV = [
   { path: "/", key: "nav.home" },
   { path: "/about", key: "nav.about" },
@@ -24,7 +24,8 @@ export function renderHeader(root, activePath) {
   burger.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
   nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
   const langBtn = h("button", { class: "icon-btn", id: "langBtn", type: "button", "aria-label": t("lang.switch"), onclick: () => setLang(getLang() === "so" ? "en" : "so") }, t("lang.other"));
-  const dl = h("a", { class: "btn btn-green btn-sm", href: APK_URL }, icon("download"), t("nav.download"));
+  const dl = h("a", { class: "btn btn-green btn-sm", href: "#/download" }, icon("download"), t("nav.download"));
+  getRelease().then((rel) => { if (rel) dl.href = APK_URL; });
   root.replaceChildren(h("div", { class: "container bar" },
     h("a", { class: "brand", href: "#/", "aria-label": "Koobkit" }, h("img", { src: "assets/gerony-emblem.svg", alt: "", width: 42, height: 42 }), "Koobkit"),
     nav, h("div", { class: "actions" }, dl, langBtn, burger)
