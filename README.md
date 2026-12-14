@@ -1,8 +1,8 @@
-# gerony-download
+# koobkit-download
 
-Bogga rasmiga ah ee laga soo dejiyo **Gerony** (APK-ga Android). Waa static site: HTML + CSS + JavaScript (ES modules), **build la'aan**, oo ku jira GitHub Pages.
+Bogga rasmiga ah ee laga soo dejiyo **Koobkit** (APK-ga Android). Waa static site: HTML + CSS + JavaScript (ES modules), **build la'aan**, oo ku jira GitHub Pages.
 
-Gerony-ka dhabta ah waa **app-ka Android** (APK). Bogga wuxuu leeyahay isla midabka iyo icon-ka (koob + taaj + gaashaan) ee app-ka.
+Koobkit-ka dhabta ah waa **app-ka Android** (APK). Bogga wuxuu leeyahay isla midabka iyo icon-ka (koob + taaj + gaashaan) ee app-ka.
 
 ## Midabada
 `#F05D30` (orange) · `#0B4A63` (teal) · `#7A4A33` (bunni) · `#FDB638` (dahab) · `#03141B` (madow-teal) · cad. Waxay ku jiraan `css/tokens.css`.
