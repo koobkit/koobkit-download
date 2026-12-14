@@ -81,7 +81,7 @@ remove_old_apk() {
   ids="$(echo "$RESP" | jq -r '.[] | select(.name=="koobkit.apk") | .id')"
   for aid in $ids; do
     gh_api DELETE "/repos/$OWNER/$REPO/releases/assets/$aid"
-    echo "Old/partial gerony.apk removed"
+    echo "Old/partial koobkit.apk removed"
   done
 }
 
@@ -92,13 +92,13 @@ MAX_TRIES=6
 OK=0
 for TRY in $(seq 1 "$MAX_TRIES"); do
   remove_old_apk
-  echo "Uploading gerony.apk (try $TRY of $MAX_TRIES) ..."
+  echo "Uploading koobkit.apk (try $TRY of $MAX_TRIES) ..."
   UP="$(mktemp)"
   CODE="$(curl --http1.1 -# -o "$UP" -w '%{http_code}' -X POST \
     --speed-limit 8000 --speed-time 45 --max-time 1800 \
     -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
     -H "Content-Type: application/vnd.android.package-archive" \
-    --data-binary @"$APK" "$UPLOADS/repos/$OWNER/$REPO/releases/$REL_ID/assets?name=gerony.apk")" || CODE="${CODE:-000}"
+    --data-binary @"$APK" "$UPLOADS/repos/$OWNER/$REPO/releases/$REL_ID/assets?name=koobkit.apk")" || CODE="${CODE:-000}"
   if [ "$CODE" = "201" ]; then
     rm -f "$UP"; OK=1; break
   fi
@@ -114,11 +114,11 @@ for TRY in $(seq 1 "$MAX_TRIES"); do
   [ "$TRY" -lt "$MAX_TRIES" ] && { echo "Retrying in 5 s (keep Termux open and the screen on) ..."; sleep 5; }
 done
 [ "$OK" = "1" ] || fail "upload did not finish after $MAX_TRIES tries. Use Wi-Fi / a better signal and run again."
-echo "gerony.apk uploaded"
+echo "koobkit.apk uploaded"
 
 # 2b) check that GitHub really has the whole file
 gh_api GET "/repos/$OWNER/$REPO/releases/$REL_ID/assets"
-REMOTE_SIZE="$(echo "$RESP" | jq -r '.[] | select(.name=="gerony.apk") | .size' | head -1)"
+REMOTE_SIZE="$(echo "$RESP" | jq -r '.[] | select(.name=="koobkit.apk") | .size' | head -1)"
 LOCAL_SIZE="$(stat -c %s "$APK")"
 if [ "$REMOTE_SIZE" = "$LOCAL_SIZE" ]; then
   echo "Size check OK ($LOCAL_SIZE bytes)"
@@ -136,4 +136,4 @@ esac
 
 echo
 echo "Done.  Site:      https://$OWNER.github.io/$REPO/"
-echo "       Direct APK: https://github.com/$OWNER/$REPO/releases/latest/download/gerony.apk"
+echo "       Direct APK: https://github.com/$OWNER/$REPO/releases/latest/download/koobkit.apk"
