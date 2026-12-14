@@ -1,16 +1,16 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Publishes the newest Gerony APK as a GitHub Release of geronies/gerony-download (curl + jq, no `gh` needed).
+# Publishes the newest Koobkit APK as a GitHub Release of koobkit/koobkit-download (curl + jq, no `gh` needed).
 # Usage:  bash publish.sh [apk-path] [version]
-#   apk-path  default ~/storage/downloads/gerony.apk
+#   apk-path  default ~/storage/downloads/koobkit.apk
 #   version   default = versionName read from ~/egerony/app/build.gradle.kts (e.g. 0.46.0 -> tag v0.46.0)
 # Needs a GitHub token (scope: repo) saved in ~/.gerony_gh_token
 # Optional: NOTES="text" bash publish.sh   -> extra text in the release notes
 set -euo pipefail
 
-OWNER="geronies"
-REPO="gerony-download"
+OWNER="koobkit"
+REPO="koobkit-download"
 TOKEN_FILE="$HOME/.gerony_gh_token"
-APK="${1:-$HOME/storage/downloads/gerony.apk}"
+APK="${1:-$HOME/storage/downloads/koobkit.apk}"
 VERSION="${2:-}"
 API="https://api.github.com"
 UPLOADS="https://uploads.github.com"
@@ -66,7 +66,7 @@ ensure_release() {
     echo "Release $TAG found (id $REL_ID)"
   else
     local body
-    body="$(jq -n --arg tag "$TAG" --arg name "Gerony $VERSION" --arg body "$NOTES_TEXT" \
+    body="$(jq -n --arg tag "$TAG" --arg name "Koobkit $VERSION" --arg body "$NOTES_TEXT" \
       '{tag_name:$tag, name:$name, body:$body, target_commitish:"main", draft:false, prerelease:false, make_latest:"true"}')"
     gh_api POST "/repos/$OWNER/$REPO/releases" "$body"
     [ "$HTTP_CODE" = "201" ] || fail "could not create the release (HTTP $HTTP_CODE): $(echo "$RESP" | jq -r '.message // .')"
@@ -78,7 +78,7 @@ ensure_release() {
 remove_old_apk() {
   gh_api GET "/repos/$OWNER/$REPO/releases/$REL_ID/assets"
   local ids aid
-  ids="$(echo "$RESP" | jq -r '.[] | select(.name=="gerony.apk") | .id')"
+  ids="$(echo "$RESP" | jq -r '.[] | select(.name=="koobkit.apk") | .id')"
   for aid in $ids; do
     gh_api DELETE "/repos/$OWNER/$REPO/releases/assets/$aid"
     echo "Old/partial gerony.apk removed"
