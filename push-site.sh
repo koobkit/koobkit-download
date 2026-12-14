@@ -12,6 +12,6 @@ if git diff --cached --quiet; then
 else
   git commit -q -m "${1:-Update site}"
 fi
-git push "https://geronies:$(tr -d '[:space:]' < "$TOKEN_FILE")@github.com/geronies/gerony-download.git" main
+git push "https://koobkit:$(tr -d '[:space:]' < "$TOKEN_FILE")@github.com/koobkit/koobkit-download.git" main
 echo
-echo "Done. Site: https://geronies.github.io/gerony-download/  (it updates in 1-2 minutes)"
+echo "Done. Site: https://koobkit.github.io/koobkit-download/  (it updates in 1-2 minutes)"
