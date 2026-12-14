@@ -11,6 +11,7 @@ export default {
     const shaBox = h("div", { hidden: true });
     const failed = h("p", { class: "notice notice-warn", hidden: true, role: "status" }, t("dl.failed"));
     const notesCard = h("section", { class: "card", hidden: true });
+    const downloadButton = h("a", { class: "btn btn-red btn-block", href: "#/download", "aria-disabled": "true" }, icon("download"), t("btn.downloadApk"));
 
     getRelease().then((rel) => {
       if (!rel) {
@@ -18,6 +19,8 @@ export default {
         failed.hidden = false;
         return;
       }
+      downloadButton.href = APK_URL;
+      downloadButton.removeAttribute("aria-disabled");
       dd.version.replaceChildren(rel.version);
       dd.size.replaceChildren(rel.sizeMB ? rel.sizeMB + " MB" : "-");
       dd.updated.replaceChildren(formatDate(rel.date, getLang()));
@@ -47,7 +50,7 @@ export default {
         h("div", { class: "dl-hero" },
           h("div", { class: "stack" },
             h("section", { class: "card stack" },
-              h("a", { class: "btn btn-red btn-block", href: APK_URL, rel: "noopener" }, icon("download"), t("btn.downloadApk")),
+              downloadButton,
               h("dl", { class: "kv" },
                 h("div", null, h("dt", null, t("dl.version")), dd.version),
                 h("div", null, h("dt", null, t("dl.size")), dd.size),
