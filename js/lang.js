@@ -105,7 +105,7 @@ export const DICT = {
     "dl.failed": "The APK has not been published yet. Please check again soon.",
     "dl.stepsTitle": "How to install",
     "dl.s1": "Tap **Download APK** and wait for it to finish.",
-    "dl.s2": "Open the file **gerony.apk** (Downloads or the browser notification).",
+    "dl.s2": "Open the file **koobkit.apk** (Downloads or the browser notification).",
     "dl.s3": "If Android asks, allow **Install unknown apps** for your browser or File Manager, then go back.",
     "dl.s4": "Tap **Install**, then **Open**.",
     "dl.play": "If Google Play Protect warns you, tap **More details** then **Install anyway**. The app is not on the Play Store, so this warning is normal.",
